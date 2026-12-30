@@ -214,5 +214,23 @@
     "locale": "en-IN",
     "geo": [12.9716, 77.5946],
     "device": {"name": "Galaxy S24, Chrome (Chromium)", "emulate": "Galaxy S24", "theme": "light", "increase_contrast": true}
+  },
+  {
+    "id": "hamza",
+    "platform": "android",
+    "profile": "Daily devotional audio listener, 28, reads Urdu, dark mode, checks player controls and RTL alignment.",
+    "goal": "Browse Home and Explore, search for a reciter, play a track, open the full player, and check the Help Center in Urdu RTL.",
+    "locale": "ur-PK",
+    "geo": [24.8607, 67.0011],
+    "device": {"name": "Pixel 7, Android 14 (Urdu)", "profile": "pixel_7", "android_api": 34, "font_scale": 1.0, "theme": "dark"}
+  },
+  {
+    "id": "zainab",
+    "platform": "ios",
+    "profile": "Listener on iPhone, 35, reads Urdu and English, light mode with large text, sensitive to cut-off labels and contrast.",
+    "goal": "Explore Home, play a track, inspect the player and Settings, and verify the in-app Help Center has clean iOS-only content.",
+    "locale": "ur-PK",
+    "geo": [31.5204, 74.3587],
+    "device": {"simulator": "iPhone 16 Pro", "ios": 18, "text_size": "large", "theme": "light"}
   }
 ]

@@ -20,6 +20,13 @@ if [ -n "${BUILD_COMMAND:-}" ]; then
   FW=custom; q bash -c "$BUILD_COMMAND" || fail; OUT=${ARTIFACT:?ARTIFACT (path of the .apk) is required with BUILD_COMMAND}
 else build_args || exit 1; case "$FW" in
   flutter)
+    if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+      sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+      if [ -f android/gradle.properties ]; then
+        sed -i 's|^org\.gradle\.jvmargs=.*|org.gradle.jvmargs=-Xmx2G -XX:MaxMetaspaceSize=512m -XX:ReservedCodeCacheSize=256m -XX:+HeapDumpOnOutOfMemoryError --enable-native-access=ALL-UNNAMED|' android/gradle.properties
+        grep -q '^kotlin\.daemon\.jvmargs=' android/gradle.properties || echo 'kotlin.daemon.jvmargs=-Xmx1G -XX:MaxMetaspaceSize=384m' >> android/gradle.properties
+      fi
+    fi
     . "$ROOT/scripts/build/flutter_sdk.sh"; flutter_sdk || fail
     q flutter pub get || fail
     # Debug, like the iOS Simulator build: no signing key needed, a faster build,
